@@ -27,6 +27,9 @@ public class CartServiceImpl implements CartService {
 
     @Override
     public synchronized CartResponse add(AddCartRequest request) {
+        if (request == null || request.productId() == null || request.quantity() == null || request.productId() <= 0
+                || request.quantity() <= 0)
+            throw new IllegalArgumentException("productId and quantity must be positive");
         Product p = products.require(request.productId());
         List<CartItem> items = repository.findAll();
         long existing = items.stream().filter(i -> i.productId().equals(p.id())).mapToLong(i -> i.quantity()).sum();

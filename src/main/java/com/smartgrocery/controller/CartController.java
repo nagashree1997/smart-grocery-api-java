@@ -20,7 +20,7 @@ public class CartController {
     }
 
     @PostMapping
-    public CartResponse add(@RequestBody AddCartRequest request) {
+    public CartResponse add(@Valid @RequestBody AddCartRequest request) {
         return service.add(request);
     }
 
